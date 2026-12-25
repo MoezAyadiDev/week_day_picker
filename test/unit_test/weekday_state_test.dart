@@ -7,6 +7,7 @@ import 'package:week_day_picker/src/services/week_day_service.dart';
 import 'package:week_day_picker/src/states/settings_state.dart';
 import 'package:week_day_picker/src/states/weekday_state.dart';
 import 'package:week_day_picker/week_day_picker.dart';
+
 import 'helper/service_helper.dart';
 
 void main() {
@@ -51,10 +52,7 @@ void main() {
       });
       test('Initial value not null', () {
         WeekDayService service = WeekDayService(settings: settingsSimple);
-        WeekDayState state = WeekDayState(
-          service: service,
-          initialDate: now,
-        );
+        WeekDayState state = WeekDayState(service: service, initialDate: now);
         expect(state.selectedDate.value, now.dateOnly);
         expect(
           state.days.value,
@@ -78,10 +76,7 @@ void main() {
       DateTime newSelectedDate = DateTime(2022, 10, 3).dateOnly;
 
       WeekDayService service = WeekDayService(settings: settingsSimple);
-      WeekDayState state = WeekDayState(
-        service: service,
-        initialDate: now,
-      );
+      WeekDayState state = WeekDayState(service: service, initialDate: now);
       state.selectedDateChanged(newSelectedDate);
       expect(state.selectedDate.value, newSelectedDate);
     });
@@ -90,10 +85,7 @@ void main() {
       MonthModel newSelectedMonth = const MonthModel(count: 4, month: 'April');
 
       WeekDayService service = WeekDayService(settings: settingsSimple);
-      WeekDayState state = WeekDayState(
-        service: service,
-        initialDate: now,
-      );
+      WeekDayState state = WeekDayState(service: service, initialDate: now);
       state.selectedMonthChanged(newSelectedMonth);
       expect(state.months.value.month, newSelectedMonth);
       expect(
@@ -112,10 +104,7 @@ void main() {
       int newSelectedYear = 2021;
 
       WeekDayService service = WeekDayService(settings: settingsSimple);
-      WeekDayState state = WeekDayState(
-        service: service,
-        initialDate: now,
-      );
+      WeekDayState state = WeekDayState(service: service, initialDate: now);
       state.selectedYearChanged(newSelectedYear);
       expect(state.year.value, newSelectedYear);
       expect(
@@ -131,9 +120,7 @@ void main() {
       expect(
         state.days.value,
         TestHelper.dayModelBuilder(
-          service.getFirstDateOfWeek(
-            DateTime(2021, 09, 29).dateOnly,
-          ),
+          service.getFirstDateOfWeek(DateTime(2021, 09, 29).dateOnly),
         ),
       );
     });
@@ -141,10 +128,7 @@ void main() {
     group('NextWeek', () {
       test('NextWeek Same month', () {
         WeekDayService service = WeekDayService(settings: settingsSimple);
-        WeekDayState state = WeekDayState(
-          service: service,
-          initialDate: now,
-        );
+        WeekDayState state = WeekDayState(service: service, initialDate: now);
         state.nextWeek();
         expect(state.year.value, 2022);
         expect(state.months.value.month, TestHelper.expectedMonthModel[9]);
@@ -234,10 +218,7 @@ void main() {
 
       test('LastWeek diffirent month', () {
         WeekDayService service = WeekDayService(settings: settingsSimple);
-        WeekDayState state = WeekDayState(
-          service: service,
-          initialDate: now,
-        );
+        WeekDayState state = WeekDayState(service: service, initialDate: now);
         state.previousWeek();
         expect(state.year.value, 2022);
         expect(state.months.value.month, TestHelper.expectedMonthModel[8]);

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:week_day_picker/src/helpers/extensions.dart';
 import 'package:week_day_picker/src/models/day_model.dart';
@@ -22,16 +22,14 @@ class ItemWidget extends StatelessWidget {
         bool isCurrentDate = context.appState.currentdate == day.day;
 
         return Container(
-          key: Key(DateFormat('yyyyMMdd').format(day.day)),
+          key: Key(
+            DateFormat('yyyyMMdd', context.appState.locale).format(day.day),
+          ),
           height: context.widgetSize.itemHeight.height.value,
           margin: const EdgeInsets.symmetric(horizontal: 10.0),
-          padding: EdgeInsets.symmetric(
-            vertical: isSelected ? 2.0 : 3.0,
-          ),
+          padding: EdgeInsets.symmetric(vertical: isSelected ? 2.0 : 3.0),
           decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(color: Colors.grey[300]!),
-            ),
+            border: Border(bottom: BorderSide(color: Colors.grey[300]!)),
           ),
           child: InkWell(
             borderRadius: BorderRadius.circular(20.0),
@@ -43,8 +41,9 @@ class ItemWidget extends StatelessWidget {
             child: Container(
               padding: EdgeInsets.symmetric(
                 horizontal: 10,
-                vertical:
-                    isDoublePadding ? 7.0 : 0, //isDoublePadding ? 7.0 : 2.0,
+                vertical: isDoublePadding
+                    ? 7.0
+                    : 0, //isDoublePadding ? 7.0 : 2.0,
               ),
               decoration: BoxDecoration(
                 color: isSelected ? context.color.selectedColor : null,
@@ -54,11 +53,8 @@ class ItemWidget extends StatelessWidget {
                         color: context.color.headerColor.withValues(alpha: 0.5),
                       )
                     : isCurrentDate
-                        ? Border.all(
-                            color: context.color.iconColor,
-                            width: 0.7,
-                          )
-                        : null,
+                    ? Border.all(color: context.color.iconColor, width: 0.7)
+                    : null,
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -66,26 +62,25 @@ class ItemWidget extends StatelessWidget {
                   Text(
                     day.title,
                     style: isSelected
-                        ? Theme.of(context).textTheme.bodyMedium!.copyWith(
-                              color: context.color.onSelectedColor,
-                            )
+                        ? Theme.of(context).textTheme.bodyMedium!
+                              .copyWith(color: context.color.onSelectedColor)
                         : day.isAllowed
-                            ? null
-                            : Theme.of(context).textTheme.bodyMedium!.copyWith(
-                                  color: context.color.disableColor,
-                                ),
+                        ? null
+                        : Theme.of(context).textTheme.bodyMedium!
+                              .copyWith(color: context.color.disableColor),
                   ),
                   Text(
-                    DateFormat('dd MMM').format(day.day),
+                    DateFormat(
+                      'dd MMM',
+                      context.appState.locale,
+                    ).format(day.day),
                     style: isSelected
-                        ? Theme.of(context).textTheme.bodyMedium!.copyWith(
-                              color: context.color.onSelectedColor,
-                            )
+                        ? Theme.of(context).textTheme.bodyMedium!
+                              .copyWith(color: context.color.onSelectedColor)
                         : day.isAllowed
-                            ? null
-                            : Theme.of(context).textTheme.bodyMedium!.copyWith(
-                                  color: context.color.disableColor,
-                                ),
+                        ? null
+                        : Theme.of(context).textTheme.bodyMedium!
+                              .copyWith(color: context.color.disableColor),
                   ),
                 ],
               ),

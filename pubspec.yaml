@@ -1,6 +1,6 @@
 name: week_day_picker
 description: week day picker is a dart package to show a date calandar as a week, targeting all platform, customized Theme and Locale
-version: 1.1.6
+version: 2.0.0
 homepage: https://github.com/MoezAyadiDev/week_day_picker
 repository: https://github.com/MoezAyadiDev/week_day_picker
 screenshots:
@@ -13,13 +13,15 @@ topics:
   - week
 
 environment:
-  sdk: ">=3.6.0 <4.0.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  intl: ^0.20.1
-  collection: ^1.18.0
+  intl: ^0.20.2
+  collection: ^1.19.1
+  material_ui: ^1.0.0
 
 dev_dependencies:
   flutter_test:

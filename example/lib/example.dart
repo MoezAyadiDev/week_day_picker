@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:week_day_picker/week_day_picker.dart';
 
 void main() {
@@ -48,7 +48,7 @@ class _HomeExampleState extends State<HomeExample> {
             ElevatedButton(
               onPressed: showWeekPicker,
               child: const Text('Select Date'),
-            )
+            ),
           ],
         ),
       ),

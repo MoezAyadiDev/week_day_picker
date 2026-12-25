@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 // import 'package:logging/logging.dart';
 import 'package:week_day_picker/src/helpers/extensions.dart';
 import 'package:week_day_picker/src/helpers/widget_helper.dart';
@@ -40,16 +40,13 @@ class _DaysWidgetState extends State<DaysWidget>
       vsync: this,
       duration: const Duration(milliseconds: 600),
     );
-    positionAnimation = Tween<double>(
-      begin: 0,
-      end: 1,
-    ).animate(
-      CurvedAnimation(
-        parent: animationController,
-        curve: Curves.easeOutCubic,
-      ),
-    )..addListener(
-        () {
+    positionAnimation =
+        Tween<double>(begin: 0, end: 1).animate(
+          CurvedAnimation(
+            parent: animationController,
+            curve: Curves.easeOutCubic,
+          ),
+        )..addListener(() {
           if (animationSense == AnimationSense.previous) {
             firstPosition = (widget.height * 7) * (positionAnimation.value - 1);
           } else {
@@ -66,8 +63,7 @@ class _DaysWidgetState extends State<DaysWidget>
             animationSense = AnimationSense.none;
             dragCallBack = AnimationSense.none;
           }
-        },
-      );
+        });
   }
 
   @override

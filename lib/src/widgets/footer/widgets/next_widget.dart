@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 // import 'package:logging/logging.dart';
 import 'package:week_day_picker/src/helpers/extensions.dart';
 
@@ -24,8 +24,9 @@ class NextWidget extends StatelessWidget {
             Icons.keyboard_arrow_down_outlined,
             color: value ? context.color.disableColor : context.color.iconColor,
           ),
-          tooltip:
-              value ? null : MaterialLocalizations.of(context).nextPageTooltip,
+          tooltip: value
+              ? null
+              : MaterialLocalizations.of(context).nextPageTooltip,
         );
       },
     );

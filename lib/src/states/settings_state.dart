@@ -32,14 +32,14 @@ class SettingsState {
 
   @override
   int get hashCode => Object.hash(
-        runtimeType,
-        currentDate,
-        firstDate,
-        lastDate,
-        selectableDay,
-        selectableDayInWeek,
-        selectableBitwiseOperator,
-      );
+    runtimeType,
+    currentDate,
+    firstDate,
+    lastDate,
+    selectableDay,
+    selectableDayInWeek,
+    selectableBitwiseOperator,
+  );
 
   @override
   String toString() {

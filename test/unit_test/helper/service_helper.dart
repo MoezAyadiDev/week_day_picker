@@ -28,8 +28,10 @@ class TestHelper {
     MonthModel(count: 11, month: 'November'),
   ];
 
-  static List<DayModel> dayModelBuilder(DateTime firstDate,
-      [List<int> isNotAllowed = const []]) {
+  static List<DayModel> dayModelBuilder(
+    DateTime firstDate, [
+    List<int> isNotAllowed = const [],
+  ]) {
     List<DayModel> days = [];
     DateTime dateTemp = firstDate;
     for (int i = 0; i < 7; i++) {

@@ -1,6 +1,8 @@
 import 'dart:math';
+
 import 'package:flutter/widgets.dart';
 import 'package:collection/collection.dart';
+
 // import 'package:logging/logging.dart';
 
 const double maxHeight = 439;
@@ -31,17 +33,9 @@ Widget widgetBuilder({required Widget child, required Size size}) {
   // log.fine('build : ${size.height}');
   if (size.height < minHeight) {
     return SingleChildScrollView(
-      child: SizedBox(
-        height: size.height,
-        width: size.width,
-        child: child,
-      ),
+      child: SizedBox(height: size.height, width: size.width, child: child),
     );
   } else {
-    return SizedBox(
-      height: size.height,
-      width: size.width,
-      child: child,
-    );
+    return SizedBox(height: size.height, width: size.width, child: child);
   }
 }

@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 // import 'package:logging/logging.dart';
 import 'package:week_day_picker/src/helpers/widget_helper.dart';
 import 'package:week_day_picker/src/states/color_provider.dart';
@@ -8,6 +8,7 @@ import 'package:week_day_picker/src/states/size_provider.dart';
 import 'package:week_day_picker/src/widgets/content/content_widget.dart';
 import 'package:week_day_picker/src/widgets/footer/footer_widget.dart';
 import 'package:week_day_picker/src/widgets/title/title_widget.dart';
+
 // import 'dart:io' show Platform;
 
 enum TargerPlatform { normal, double }
@@ -41,10 +42,12 @@ class WeekDayWidget extends StatelessWidget {
     final bool isDark = colorScheme.brightness == Brightness.dark;
 
     //Primary color
-    final Color primaryColor =
-        isDark ? colorScheme.surface : colorScheme.primary;
-    final Color onPrimaryColor =
-        isDark ? colorScheme.onSurface : colorScheme.onPrimary;
+    final Color primaryColor = isDark
+        ? colorScheme.surface
+        : colorScheme.primary;
+    final Color onPrimaryColor = isDark
+        ? colorScheme.onSurface
+        : colorScheme.onPrimary;
 
     //Secondary color
     final Color secondaryColor = isDark
@@ -91,9 +94,7 @@ class WeekDayWidget extends StatelessWidget {
 
     return Dialog(
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(
-          Radius.circular(20),
-        ),
+        borderRadius: BorderRadius.all(Radius.circular(20)),
       ),
       backgroundColor: backgroundColor ?? surfaceColor,
       child: ColorProvider(
@@ -106,30 +107,26 @@ class WeekDayWidget extends StatelessWidget {
         child: SizeProvider(
           itemHeight: itemHeight,
           scale: scale,
-          child: Builder(builder: (context) {
-            Size dialogSize = getSize(context, scale);
+          child: Builder(
+            builder: (context) {
+              Size dialogSize = getSize(context, scale);
 
-            const contentWidget = ContentWidget();
-            itemHeight.setwidgetSize(dialogSize, scale);
+              const contentWidget = ContentWidget();
+              itemHeight.setwidgetSize(dialogSize, scale);
 
-            //Title Widget
-            const Widget titel = TitleWidget(key: Key('titleWidgetKey'));
-            //Footer Widget
-            const Widget footer = FooterWidget(key: Key('footerWidgetKey'));
-            return SingleChildScrollView(
-              child: SizedBox(
-                height: dialogSize.height,
-                width: dialogSize.width,
-                child: const Column(
-                  children: [
-                    titel,
-                    contentWidget,
-                    footer,
-                  ],
+              //Title Widget
+              const Widget titel = TitleWidget(key: Key('titleWidgetKey'));
+              //Footer Widget
+              const Widget footer = FooterWidget(key: Key('footerWidgetKey'));
+              return SingleChildScrollView(
+                child: SizedBox(
+                  height: dialogSize.height,
+                  width: dialogSize.width,
+                  child: const Column(children: [titel, contentWidget, footer]),
                 ),
-              ),
-            );
-          }),
+              );
+            },
+          ),
         ),
       ),
     );

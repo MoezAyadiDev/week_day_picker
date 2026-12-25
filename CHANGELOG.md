@@ -1,3 +1,12 @@
+## 2.0.0
+
+- **Breaking** : migrate from `package:flutter/material.dart` to `package:material_ui/material_ui.dart`. Requires Flutter 3.47 and Dart 3.13. See the migration section in the README.
+- OK and Cancel buttons are bigger, on desktop and mobile.
+- fix : `LocaleDataException` when the application has no localizations delegates.
+- fix : duplicated day in the week when the daylight saving time changes.
+- fix : the picker no longer changes `Intl.defaultLocale`, so the dates of the application keep their language.
+- fix : overflow of the month and year on small screens.
+
 ## 1.1.6
 
 - update dart sdk.

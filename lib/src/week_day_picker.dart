@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 // import 'package:logging/logging.dart';
 import 'package:week_day_picker/src/helpers/extensions.dart';
 import 'package:week_day_picker/src/services/week_day_service.dart';
@@ -179,7 +178,6 @@ class WeekDayPicker {
     );
 
     Locale myLocale = locale ?? Localizations.localeOf(context);
-    Intl.defaultLocale = myLocale.toString();
 
     WeekDayService service = WeekDayService(
       settings: settings,
@@ -191,11 +189,19 @@ class WeekDayPicker {
     );
     Widget myPicker;
 
+    // Null when the application still use the MaterialApp of
+    // package:flutter/material.dart, in this case the picker provide its own.
+    final MaterialLocalizations? appLocalizations =
+        Localizations.of<MaterialLocalizations>(context, MaterialLocalizations);
+
     //var log = Logger('showGeneralDialog');
 
     myPicker = Localizations.override(
       context: context,
       locale: myLocale,
+      delegates: appLocalizations == null
+          ? GlobalMaterialLocalizations.delegates
+          : null,
       child: WeekDayProvider(
         weekDayState: weekDayState,
         child: WeekDayWidget(
@@ -213,7 +219,8 @@ class WeekDayPicker {
     DateTime? selectedDate = await showGeneralDialog<DateTime>(
       context: context,
       barrierDismissible: true,
-      barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
+      barrierLabel: (appLocalizations ?? const DefaultMaterialLocalizations())
+          .modalBarrierDismissLabel,
       barrierColor: Colors.black54,
       pageBuilder: (context, anim1, anim2) {
         return myPicker;

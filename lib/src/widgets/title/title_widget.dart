@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 // import 'package:logging/logging.dart';
 import 'package:week_day_picker/src/helpers/extensions.dart';
-import 'package:week_day_picker/src/models/month_list.dart';
 import 'package:week_day_picker/src/widgets/title/widgets/title_widgets.dart';
 
 class TitleWidget extends StatelessWidget {
@@ -31,28 +30,26 @@ class TitleWidget extends StatelessWidget {
         ),
         SizedBox(
           height: 50 * context.widgetSize.scale,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10.0),
+          child: const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 10.0),
             child: Row(
               children: [
-                const PreviousWidget(),
+                PreviousWidget(),
                 Expanded(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      const MonthWidget(),
-                      const SizedBox(width: 10.0),
-                      ValueListenableBuilder<MonthList>(
-                        valueListenable: context.appState.months,
-                        builder: (context, value, child) {
-                          // log.fine('ValueListenableBuilder build');
-                          return Container();
-                        },
-                      ),
-                      const YearWidget(),
-                    ],
+                  // Scale down on small screen instead of overflow
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        MonthWidget(),
+                        SizedBox(width: 10.0),
+                        YearWidget(),
+                      ],
+                    ),
                   ),
-                )
+                ),
               ],
             ),
           ),

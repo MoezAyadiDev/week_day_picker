@@ -16,11 +16,7 @@ class MonthList {
           listEquality(months, other.months);
 
   @override
-  int get hashCode => Object.hash(
-        runtimeType,
-        month,
-        months,
-      );
+  int get hashCode => Object.hash(runtimeType, month, months);
 
   @override
   String toString() {
