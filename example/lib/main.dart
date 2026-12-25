@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:week_day_picker/week_day_picker.dart';
 
 void main() {
@@ -46,16 +45,13 @@ class _MyAppState extends State<MyApp> {
         isDark: theme == ThemeMode.dark,
         callback: () {
           setState(() {
-            theme =
-                (theme == ThemeMode.dark) ? ThemeMode.light : ThemeMode.dark;
+            theme = (theme == ThemeMode.dark)
+                ? ThemeMode.light
+                : ThemeMode.dark;
           });
         },
       ),
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       supportedLocales: const [
         Locale('en', ''),
         Locale('fr', ''),
@@ -97,9 +93,11 @@ class _MyHomePageState extends State<MyHomePage> {
         title: Text(widget.title),
         actions: [
           IconButton(
-            icon: Icon(widget.isDark
-                ? Icons.light_mode_rounded
-                : Icons.dark_mode_rounded),
+            icon: Icon(
+              widget.isDark
+                  ? Icons.light_mode_rounded
+                  : Icons.dark_mode_rounded,
+            ),
             tooltip: 'Theme',
             onPressed: widget.callback,
           ),

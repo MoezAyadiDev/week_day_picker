@@ -1,3 +1,4 @@
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 import 'package:week_day_picker/src/helpers/date_helper.dart';
 import 'package:week_day_picker/src/helpers/extensions.dart';
@@ -9,11 +10,13 @@ import 'package:week_day_picker/week_day_picker.dart';
 
 class WeekDayService {
   final SettingsState _settings;
-  WeekDayService({
-    required SettingsState settings,
-    String locale = 'en',
-  }) : _settings = settings {
-    Intl.defaultLocale = locale;
+
+  ///The locale used to format the dates
+  final String locale;
+  WeekDayService({required this._settings, this.locale = 'en'}) {
+    // Without this DateFormat throws a LocaleDataException when the application
+    // has no localizations delegates. It does nothing if already initialized.
+    initializeDateFormatting();
   }
 
   ///Get the list of year from first date and lastDate
@@ -67,7 +70,7 @@ class WeekDayService {
       temp = DateTime(_settings.firstDate.year, i);
       months.add(
         MonthModel(
-          month: DateFormat("MMMM").format(temp).capitalize(),
+          month: DateFormat("MMMM", locale).format(temp).capitalize(),
           count: i,
         ),
       );
@@ -78,9 +81,10 @@ class WeekDayService {
       month: MonthModel.dayToMonthModel(
         isBetween
             ? (referenceDate != null)
-                ? getFirstDateOfWeek(referenceDate)
-                : _settings.currentDate
+                  ? getFirstDateOfWeek(referenceDate)
+                  : _settings.currentDate
             : date,
+        locale,
       ),
     );
   }
@@ -100,12 +104,12 @@ class WeekDayService {
     for (int i = 0; i < 7; i++) {
       days.add(
         DayModel(
-          title: DateFormat("EEEE").format(temp).capitalize(),
+          title: DateFormat("EEEE", locale).format(temp).capitalize(),
           day: temp,
           isAllowed: isAllowedDay(temp),
         ),
       );
-      temp = temp.add(const Duration(days: 1));
+      temp = temp.addDays(1);
     }
     return days;
   }
@@ -125,8 +129,9 @@ class WeekDayService {
           }
         }
         if (_settings.selectableDayInWeek != null) {
-          if (!_settings.selectableDayInWeek!
-              .any((element) => element == day.weekday)) {
+          if (!_settings.selectableDayInWeek!.any(
+            (element) => element == day.weekday,
+          )) {
             return false;
           }
         }
@@ -138,8 +143,9 @@ class WeekDayService {
           }
         }
         if (_settings.selectableDayInWeek != null) {
-          if (_settings.selectableDayInWeek!
-              .any((element) => element == day.weekday)) {
+          if (_settings.selectableDayInWeek!.any(
+            (element) => element == day.weekday,
+          )) {
             return true;
           }
         }
@@ -153,11 +159,7 @@ class WeekDayService {
   }
 
   DateTime getDateYearChanged(int year, int month, int day) {
-    DateTime newDate = dateOnlyCompose(
-      year,
-      month,
-      day,
-    );
+    DateTime newDate = dateOnlyCompose(year, month, day);
     if (newDate.isAfter(_settings.lastDate)) {
       newDate = getFirstDateOfWeek(_settings.lastDate);
     }
@@ -185,7 +187,7 @@ class WeekDayService {
 
   DateTime getLastWeek(DateTime originDate) {
     if (!isFirstWeek(originDate)) {
-      DateTime newDate = originDate.add(const Duration(days: -7));
+      DateTime newDate = originDate.addDays(-7);
       return newDate;
     } else {
       return originDate;
@@ -197,7 +199,7 @@ class WeekDayService {
     // print('lastDate = ${_settings.lastDate}');
     if (!isLastWeek(originDate)) {
       // print('is Not LastWeek');
-      DateTime newDate = originDate.add(const Duration(days: 7));
+      DateTime newDate = originDate.addDays(7);
       // print('newDate : newDate');
       return newDate;
     } else {
@@ -212,9 +214,7 @@ class WeekDayService {
     if (nbrDayDiffirence < 0) {
       nbrDayDiffirence = (7 + nbrDayDiffirence);
     }
-    return dateToCheck.add(
-      Duration(days: -nbrDayDiffirence),
-    );
+    return dateToCheck.addDays(-nbrDayDiffirence);
   }
 
   DateTime get currentdate => _settings.currentDate;

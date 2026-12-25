@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 // import 'package:logging/logging.dart';
 import 'package:week_day_picker/src/helpers/extensions.dart';
+
 import 'widgets/footer_widgets.dart';
 
 class FooterWidget extends StatelessWidget {
@@ -17,9 +18,7 @@ class FooterWidget extends StatelessWidget {
         child: Row(
           children: [
             NextWidget(),
-            BottonsWidget(
-              key: Key('Bottom_Widget_Key'),
-            ),
+            BottonsWidget(key: Key('Bottom_Widget_Key')),
           ],
         ),
       ),

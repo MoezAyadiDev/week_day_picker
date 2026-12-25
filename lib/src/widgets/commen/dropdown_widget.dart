@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 // import 'package:logging/logging.dart';
 
 class DropDownWidget<T> extends StatefulWidget {
@@ -51,9 +52,7 @@ class _DropDownWidgetState<T> extends State<DropDownWidget<T>>
                   value: e,
                   child: SizedBox(
                     width: (T == int) ? 50 : 100,
-                    child: Center(
-                      child: Text(e.toString()),
-                    ),
+                    child: Center(child: Text(e.toString())),
                   ),
                 ),
               )

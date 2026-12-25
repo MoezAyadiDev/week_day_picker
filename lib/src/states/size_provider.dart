@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:week_day_picker/src/states/item_height.dart';
 
 class SizeProvider extends InheritedWidget {

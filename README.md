@@ -10,8 +10,15 @@ Return a `Future<DateTime>` if the user select a date or `Future<null>` if the u
 Add `week_day_picker` to your `pubspec.yaml` as a dependacy
 
 ```yaml
-dependencies: week_day_picker:1.1.6
+dependencies:
+  week_day_picker: ^2.0.0
 ```
+
+### Migrate to 2.0.0
+
+Since 2.0.0 the picker uses [material_ui](https://pub.dev/packages/material_ui) instead of `package:flutter/material.dart`, which is deprecated. It requires Flutter 3.47 or later.
+
+The picker reads the theme from the `MaterialApp` of `material_ui`. If your application still imports `package:flutter/material.dart` the picker works, but it shows the default Material colors: pass the colors as parameters (see [Theming](#theming)), or stay on version 1.1.6 until you migrate.
 
 ## Usage
 

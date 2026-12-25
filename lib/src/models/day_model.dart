@@ -20,12 +20,7 @@ class DayModel {
           isAllowed == other.isAllowed;
 
   @override
-  int get hashCode => Object.hash(
-        runtimeType,
-        title,
-        day,
-        isAllowed,
-      );
+  int get hashCode => Object.hash(runtimeType, title, day, isAllowed);
 
   @override
   String toString() {

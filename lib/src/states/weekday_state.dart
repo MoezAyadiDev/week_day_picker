@@ -9,15 +9,13 @@ import 'package:week_day_picker/src/services/week_day_service.dart';
 class WeekDayState {
   final WeekDayService _service;
 
-  WeekDayState({
-    required WeekDayService service,
-    DateTime? initialDate,
-  })  : _service = service,
-        selectedDate = ValueNotifier(initialDate?.dateOnly),
-        _years = service.getYears(),
-        months = ValueNotifier(service.getMonths(initialDate?.dateOnly)),
-        days = ValueNotifier(service.getDay(initialDate?.dateOnly)),
-        year = ValueNotifier(service.firstYear(initialDate?.dateOnly)) {
+  WeekDayState({required WeekDayService service, DateTime? initialDate})
+    : _service = service,
+      selectedDate = ValueNotifier(initialDate?.dateOnly),
+      _years = service.getYears(),
+      months = ValueNotifier(service.getMonths(initialDate?.dateOnly)),
+      days = ValueNotifier(service.getDay(initialDate?.dateOnly)),
+      year = ValueNotifier(service.firstYear(initialDate?.dateOnly)) {
     isLast = ValueNotifier(_service.isLastWeek(days.value[0].day));
     isFirst = ValueNotifier(_service.isFirstWeek(days.value[0].day));
   }
@@ -48,7 +46,7 @@ class WeekDayState {
       days.value[0].day.day,
     );
     if (newDate.month < newMonth.count) {
-      newDate = newDate.add(const Duration(days: 7));
+      newDate = newDate.addDays(7);
     }
     //Get month
     var newMonths = _service.getMonths(newDate);
@@ -151,4 +149,7 @@ class WeekDayState {
   }
 
   DateTime get currentdate => _service.currentdate;
+
+  ///The locale used to format the dates
+  String get locale => _service.locale;
 }

@@ -16,11 +16,7 @@ class MonthModel {
           count == other.count;
 
   @override
-  int get hashCode => Object.hash(
-        runtimeType,
-        month,
-        count,
-      );
+  int get hashCode => Object.hash(runtimeType, month, count);
 
   @override
   String toString() {
@@ -28,7 +24,7 @@ class MonthModel {
     //return 'MonthModel(count:$count,  month:\'$month\')';
   }
 
-  MonthModel.dayToMonthModel(DateTime date)
-      : month = DateFormat("MMMM").format(date).capitalize(),
-        count = date.month;
+  MonthModel.dayToMonthModel(DateTime date, [String? locale])
+    : month = DateFormat("MMMM", locale).format(date).capitalize(),
+      count = date.month;
 }

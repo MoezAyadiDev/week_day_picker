@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:week_day_picker/src/week_day_picker.dart';
+
 // import 'package:flutter_localizations/flutter_localizations.dart';
 
 Future<void> createWidget(
@@ -12,17 +13,13 @@ Future<void> createWidget(
   await tester.pumpWidget(
     MaterialApp(
       title: 'Flutter Demo',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
+      theme: ThemeData(primarySwatch: Colors.blue),
       localizationsDelegates: const [
         // GlobalMaterialLocalizations.delegate,
         // GlobalWidgetsLocalizations.delegate,
         // GlobalCupertinoLocalizations.delegate,
       ],
-      supportedLocales: const [
-        Locale('en', ''),
-      ],
+      supportedLocales: const [Locale('en', '')],
       locale: const Locale('en'),
       home: Builder(
         builder: (context) {
