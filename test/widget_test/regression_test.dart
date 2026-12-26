@@ -70,6 +70,28 @@ void main() {
     expect(Intl.defaultLocale, 'fr');
   });
 
+  testWidgets('opens when today is outside the allowed dates', (tester) async {
+    await _open(
+      tester,
+      MaterialApp(
+        home: Builder(
+          builder: (context) => GestureDetector(
+            // Without currentDate, the picker uses the system date
+            onTap: () => WeekDayPicker(
+              context: context,
+              firstDate: DateTime(2021, 1, 13),
+              lastDate: DateTime(2023, 10, 19),
+            ).show(),
+            child: const Text('open'),
+          ),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    expect(find.text('October'), findsOneWidget);
+    expect(find.text('2023'), findsOneWidget);
+  });
+
   testWidgets('works without the MaterialApp of material_ui', (tester) async {
     // Same situation as an application that still use flutter/material.dart
     await _open(

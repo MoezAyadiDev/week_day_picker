@@ -105,9 +105,7 @@ class WeekDayState {
     if (!isLast.value) {
       DateTime newDate = _service.getNextWeek(days.value[0].day);
       // log.fine('newDate : $newDate');
-      if (year.value != newDate.year) {
-        year.value = newDate.year;
-      }
+      year.value = _service.getYear(newDate);
       if (months.value.month.count != newDate.month) {
         var newMonths = _service.getMonths(newDate);
         if (newMonths != months.value) {
@@ -129,9 +127,7 @@ class WeekDayState {
     if (!isFirst.value) {
       DateTime newDate = _service.getLastWeek(days.value[0].day);
       // log.fine('newDate : $newDate');
-      if (year.value != newDate.year) {
-        year.value = newDate.year;
-      }
+      year.value = _service.getYear(newDate);
       if (months.value.month.count != newDate.month) {
         var newMonths = _service.getMonths(newDate);
         if (newMonths != months.value) {
