@@ -1,3 +1,9 @@
+## 2.0.1
+
+- fix : error when `currentDate` (by default today) is in a year outside `firstDate` and `lastDate`.
+- fix : error when the first week begins in the year before `firstDate`.
+- fix : wrong year when the week of `initialDate` begins in the previous year.
+
 ## 2.0.0
 
 - **Breaking** : migrate from `package:flutter/material.dart` to `package:material_ui/material_ui.dart`. Requires Flutter 3.47 and Dart 3.13. See the migration section in the README.

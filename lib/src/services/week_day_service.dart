@@ -154,8 +154,19 @@ class WeekDayService {
     }
   }
 
+  ///Get the year to show when the picker is opened
   int firstYear(DateTime? referenceDate) {
-    return referenceDate?.year ?? _settings.currentDate.year;
+    return getYear(getFirstDateOfWeek(referenceDate ?? _settings.currentDate));
+  }
+
+  ///Get the year to show for the given first day of week.
+  ///
+  ///It is always in [getYears], the year dropdown fails with another value.
+  int getYear(DateTime dayWeek) {
+    return dayWeek.year.clamp(
+      _settings.firstDate.year,
+      _settings.lastDate.year,
+    );
   }
 
   DateTime getDateYearChanged(int year, int month, int day) {

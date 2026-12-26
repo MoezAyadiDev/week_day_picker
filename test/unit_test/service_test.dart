@@ -413,7 +413,7 @@ void main() {
       test(
         'Return Current year when CurrentDate null and RefrenceDate null',
         () {
-          WeekDayService service1 = WeekDayService(settings: settingsMin);
+          WeekDayService service1 = WeekDayService(settings: settingsNow);
           var year = service1.firstYear(null);
           expect(year, DateTime.now().year);
         },
